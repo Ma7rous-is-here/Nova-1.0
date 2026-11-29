@@ -1,0 +1,499 @@
+:root {
+    --primary-button-color: rgb(10, 10, 10);
+    --links-color: rgb(10, 10, 10);
+    --font-family: Inter;
+    --icons-background: rgb(232, 232, 232);
+    --large-fnt-wt: 700;
+    --medium-fnt-wt: 500;
+    --small-fnt-wt: 300;
+    --stager-time: 300ms;
+}
+
+html {
+    box-sizing: border-box;
+    font-family: var(--font-family);
+}
+
+*,
+*::after,
+*::before {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.main-container {
+    width: 100vw;
+    height: auto;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-container {
+    width: inherit;
+    min-height: 8vh;
+    border-bottom: 0.5px solid var(--icons-background);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    flex: 1;
+    gap: 2em;
+}
+
+.logo-carrier > img {
+    max-width: 90px;
+    max-height: 90px;
+}
+
+.nav-container nav {
+    margin-left: 2em;
+    flex-basis: 30em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2.2em;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--links-color);
+    font-weight: var(--medium-fnt-wt);
+    transition: all 400ms ease;
+}
+
+nav a:hover {
+    opacity: 0.6;
+}
+
+.button-carrier {
+    flex-basis: auto;
+    height: auto;
+    display: flex;
+    gap: 20px;
+}
+
+.button-carrier button {
+    border: none;
+    font-weight: var(--medium-fnt-wt);
+    border-radius: 20px;
+}
+
+.button-carrier button:nth-child(1) {
+    background: none;
+
+    a {
+        text-decoration: none;
+        color: var(--links-color);
+        font-weight: var(--medium-fnt-wt);
+        font-size: 15px;
+
+        transition: opacity 400ms ease;
+
+        &:hover {
+            opacity: 0.6;
+        }
+    }
+}
+
+.button-carrier button:nth-child(2) {
+    background-color: var(--links-color);
+    color: rgb(255, 255, 255);
+    font-size: 15px;
+    padding: 8px 20px;
+    transition: background 400ms linear;
+
+    &:hover {
+        cursor: pointer;
+        background: #262626;
+    }
+}
+
+/* 1st Section is done 🫪 */
+
+
+.hero-container {
+    margin-top: 20px;
+    width: 90vw;
+    height: 85vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 2fr 1fr;
+    grid-template-areas: "first-block second-block"
+    "third-block third-block";
+}
+
+.hero-container .mini-cont-1 {
+    grid-area: first-block;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    gap: 10px;
+    flex: 1 1 auto;
+}
+
+
+.hero-container .mini-cont-1 {
+    margin-left: 3vw;
+}
+
+/*.mini-cont-1*/ .Intro span {
+    background-color: var(--icons-background);
+    display: inline-block;
+    font-weight: var(--medium-fnt-wt);
+    border-radius: 20px;
+
+    padding: 7px 14px;
+    margin: 20px 0 0 0;
+}
+
+/*.mini-cont-1*/ .header h2 {
+    font-size: 4em;
+    opacity: 1;
+    transform: translateY(0);
+    --i: 0;
+
+    transition: opacity 500ms ease-in-out calc(var(--stager-time) * var(--i)),
+    transform 500ms ease-in-out calc(var(--stager-time) * var(--i));
+}
+
+.header h2:nth-child(1) {
+    margin: 15px 0 0 0;
+    --i: 0;
+}
+
+.header h2:nth-child(2) {
+    margin: 0 0 5px;
+    --i: 1;
+}
+
+/*.mini-cont-1*/ .words p {
+    font-size: 18px;
+    color: rgb(130, 130, 130);
+    margin: 0;
+}
+
+/*.mini-cont-1*/ .buttons {
+    margin: 2em 0 0 0;
+    width: auto;
+    display: flex;
+    justify-content: start;
+    gap: 2em;
+}
+
+.buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+}
+
+.buttons button:nth-child(1) {
+    background: var(--primary-button-color);
+    color: rgb(255, 255, 255);
+    transition: background 200ms linear;
+
+    &:hover {
+        cursor: pointer;
+        background: #262626;
+    }
+}
+
+.buttons button:nth-child(2) {
+    background: var(--icons-background);
+    transition: background 200ms linear;
+    
+    &:hover {
+        cursor: pointer;
+        background: rgb(172, 170, 170);
+    }
+}
+
+/*   *  *  *  *  *  *  *  *  *   ////////////    */
+
+.hero-container .mini-cont-2 {
+    grid-area: second-block;
+}
+
+.mini-cont-2 img {
+    width: 680px;
+    height: auto;
+    position: relative;
+    top: 20px;
+    right: 30px;
+    opacity: 1;
+    transform: translateY(0);
+
+    transition: opacity 500ms ease-in-out,
+    transform 500ms ease-in-out;
+}
+
+/* ************* ////////////////////            */
+
+.hero-container .mini-cont-3 {
+    grid-area: third-block;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 150px;
+    gap: 15px;
+}
+
+.mini-cont-3 > div {
+    border-left: 1px solid var(--icons-background);
+    display: grid;
+    place-items: center;
+}
+
+.mini-cont-3 .first {
+    border: none;
+}
+
+.exp .small-box {
+    width: 70%;
+    height: 90%;
+    opacity: 1;
+    transform: translateY(0);
+    --i: 0;
+
+    transition: opacity 500ms ease-in-out calc(var(--stager-time) * var(--i)),
+    transform 500ms ease-in-out calc(var(--stager-time) * var(--i));
+
+
+}
+
+.small-box img {
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+    background-color: #ffffff;
+    margin: 0;
+    object-fit: contain;
+    display: block;
+}
+
+.small-box p {
+    margin: 20px 0 -10px 0;
+    color: rgb(130, 130, 130);
+}
+
+.small-box #number-one {
+    color: var(--links-color);
+}
+
+
+/* animations for 1st and 2nd sections */
+
+@starting-style {
+    .exp .small-box, .mini-cont-2 img,  .header h2{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+}
+
+/*             1st and 2nd sections are done 🫩                  */
+
+.third-section {
+    width: 90%;
+    height: 65vh;
+    margin: 40px 0 40px;
+
+    display: grid;
+    grid-template-columns: [main-one-start] 1.5fr
+    [main-one-end main-two-start] 1fr
+    [last-end];
+    grid-template-rows: [row-one-start] 1fr
+    [row-one-end row-two-start] 1fr
+    [row-two-end];
+    gap: 10px;
+}
+
+.third-section > div:nth-child(1),
+div:nth-child(2),
+div:nth-child(3) {
+    animation: fade-in 800ms linear both;
+    animation-timeline: view();
+    animation-range: entry 10% exit 100%;
+}
+
+.div-one {
+    /* border: 1px dotted dodgerblue; */
+    grid-column: main-one-start / main-one-end;
+    grid-row: row-one-start / row-two-end;
+    display: grid;
+    place-items: start center;
+}
+
+.div-one > .image-carrier {
+    width: 95%;
+    height: 95%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.div-one > .image-carrier > img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill; /* Shows the entire image inside the full box, stretching proportions */
+    display: block;
+    transform: none;
+}
+
+.div-two {
+    /* border: 1px solid rebeccapurple; */
+    grid-column: main-two-start / last-end;
+    grid-row: row-one-start / row-one-end;
+    display: grid;
+    place-items: start;
+}
+
+.div-two .words-carrier span {
+    background-color: var(--icons-background);
+    display: inline-block;
+    font-weight: var(--medium-fnt-wt);
+    border-radius: 20px;
+
+    padding: 7px 14px;
+    margin: 30px 0 0 0;
+}
+
+.words-carrier h3 {
+    font-size: 2.8em;
+    font-weight: var(--medium-fnt-wt);
+    margin: 10px 0 5px;
+}
+
+.words-carrier p {
+    margin: 10px 0 -10px 0;
+    color: rgb(130, 130, 130);
+}
+
+.div-three {
+    grid-column: main-two-start / last-end;
+    grid-row: row-two-start / row-two-end;
+    place-self: start stretch;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: stretch;
+    align-items: center;
+    gap: 5px;
+}
+
+.div-three .trial {
+    flex-basis: 100%;
+    min-height: 70px;
+}
+
+.trial .trial-cont {
+    width: 75%;
+    padding: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 1em;
+}
+
+.trial-cont img {
+    width: 40px;
+    height: 40px;
+    padding: 5px;
+    margin: 0;
+    background-color: rgb(255, 255, 255);
+    align-self: center;
+    border: 0.85px solid rgb(220, 220, 220);
+    border-radius: 25px;
+    object-fit: contain;
+    display: block;
+}
+
+.trial-cont .word-cont {
+    flex: 1;
+}
+
+.trial-cont p {
+    margin: 5px 0 0 0;
+}
+
+.trial-cont p:nth-child(1) {
+    font-weight: var(--medium-fnt-wt);
+}
+
+.trial-cont p:nth-child(2) {
+    font-size: 16px;
+    color: rgb(130, 130, 130);
+}
+
+/*              Animations for the 3rd Section (Literally all of 'em 😂)                     */
+
+/* Image animation and other divs of 2nd and 1st section */
+@keyframes fade-in {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    30%, 70% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*               end of the 3rd section 🥴                          */
+
+.last-section {
+    /* border: 1px solid red; */
+    margin: 2em 0 30px;
+    width: 90vw;
+    height: 20vh;
+    background-color: rgb(244, 244, 244);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.last-section footer {
+    width: 60%;
+    height: auto;
+    display: flex;
+    flex-flow: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+footer * {
+    margin: 5px 0 10px 0;
+}
+
+footer > h3 {
+    font-size: 28px;
+    font-weight: var(--medium-fnt-wt);
+}
+
+footer p {
+    font-size: 14px;
+}
+
+footer > button {
+    background: var(--primary-button-color);
+    color: rgb(255, 255, 255);
+    border: none;
+    font-size: 15px;
+    padding: 8px 20px;
+    border-radius: 20px;
+    transition: background 400ms linear;
+
+    &:hover {
+        cursor: pointer;
+        background: #262626;
+    }
+}
+
+/*😫😫        Done!!!            🥵🥵*/
